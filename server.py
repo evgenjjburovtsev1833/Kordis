@@ -132,9 +132,11 @@ async def handle_client(websocket):
             print(f"[🔴 СЕТЬ]: {my_nick} отключился.")
 
 async def main():
-    server = await websockets.serve(handle_client, "0.0.0.0", PORT)
-    print(f"🚀 Центральный Сервер КОРДИС запущен на порту {PORT}...")
-    print(f"📁 Папка учета разрабочика: {ACCOUNTS_DIR}")
+    # Облако само передаст нужный порт, а если запускаем дома — включится 8765
+    port = int(os.environ.get("PORT", 8765))
+    server = await websockets.serve(handle_client, "0.0.0.0", port)
+    print(f"🚀 Центральный Сервер КОРДИС запущен на порту {port}...")
+    print(f"📁 Папка учета разработчика: {ACCOUNTS_DIR}")
     await server.wait_closed()
 
 if __name__ == "__main__":
